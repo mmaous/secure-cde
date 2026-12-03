@@ -14,10 +14,19 @@ spec:
         app: zap-scanner
     spec:
       restartPolicy: Never
-      securityContext: { fsGroup: 1000 }
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
       initContainers:
         - name: zap-frontend-baseline
           image: ghcr.io/zaproxy/zaproxy:stable
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           command:
             - zap-baseline.py
             - -t
@@ -33,6 +42,10 @@ spec:
 
         - name: zap-payments-api
           image: ghcr.io/zaproxy/zaproxy:stable
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           command:
             - zap-api-scan.py
             - -t
@@ -52,6 +65,11 @@ spec:
         # we can use a more robust approach like artifacts, or s3!
         - name: report-holder
           image: busybox:1.36
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           command: ["sh", "-c", "ls -la /zap/wrk && sleep 600"]
           volumeMounts:
             - name: zap-reports

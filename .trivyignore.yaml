@@ -1,0 +1,13 @@
+# Time-limited Trivy exception register (.trivyignore.yaml)
+# Every accepted risk or false positive must include an expiry date and written justification.
+# Trivy automatically enforces `expired_at` and re-fails the gate once expired.
+
+vulnerabilities: []
+
+misconfigurations:
+  - id: KSV-0014
+    paths:
+      - infra/kubernetes/zap/02-job.yaml
+      - kubernetes/zap/02-job.yaml
+    expired_at: 2027-03-01
+    statement: "Accepted exception for ephemeral DAST scanner Job (ZAP writes runtime state/plugins under /home/zap and /tmp)."
