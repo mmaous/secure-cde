@@ -4,6 +4,8 @@ kind: NetworkPolicy
 metadata:
   name: allow-vault-egress
   namespace: hcp-vault
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
 spec:
   podSelector:
     matchLabels:

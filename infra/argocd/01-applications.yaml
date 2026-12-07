@@ -1,0 +1,92 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: frontend
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: payments-platform
+  source:
+    repoURL: https://github.com/mmaous/devsecops-capstone.git
+    targetRevision: main
+    path: infra/kubernetes/frontend
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: edge
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: payments
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: payments-platform
+  source:
+    repoURL: https://github.com/mmaous/devsecops-capstone.git
+    targetRevision: main
+    path: infra/kubernetes/payments
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: payments-cde
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ledger
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: payments-platform
+  source:
+    repoURL: https://github.com/mmaous/devsecops-capstone.git
+    targetRevision: main
+    path: infra/kubernetes/ledger
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: payments-cde
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: policies
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: payments-platform
+  source:
+    repoURL: https://github.com/mmaous/devsecops-capstone.git
+    targetRevision: main
+    path: policies
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: payments-cde
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true

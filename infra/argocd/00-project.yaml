@@ -1,0 +1,48 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: payments-platform
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  description: Scoped zero-trust GitOps project for the DevSecOps Payments Platform
+
+  # Only allow pulling from this repository
+  sourceRepos:
+    - https://github.com/mmaous/devsecops-capstone.git
+
+  # Restrict deployments strictly to edge, payments-cde, and hcp-vault (for Vault NetworkPolicy)
+  destinations:
+    - namespace: edge
+      server: https://kubernetes.default.svc
+    - namespace: payments-cde
+      server: https://kubernetes.default.svc
+    - namespace: hcp-vault
+      server: https://kubernetes.default.svc
+
+  # Cluster-scoped resources limited strictly to Kyverno CEL policies
+  clusterResourceWhitelist:
+    - group: policies.kyverno.io
+      kind: ImageValidatingPolicy
+    - group: policies.kyverno.io
+      kind: ValidatingPolicy
+
+  # Namespaced resources limited to required workload, network, and namespace-scoped RBAC types
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: ServiceAccount
+    - group: ""
+      kind: ConfigMap
+    - group: ""
+      kind: Service
+    - group: apps
+      kind: Deployment
+    - group: networking.k8s.io
+      kind: Ingress
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+    - group: rbac.authorization.k8s.io
+      kind: Role
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding

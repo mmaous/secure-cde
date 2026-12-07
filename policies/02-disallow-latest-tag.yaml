@@ -3,6 +3,7 @@ kind: ValidatingPolicy
 metadata:
   name: disallow-latest-tag
   annotations:
+    argocd.argoproj.io/sync-wave: "-1"
     policies.kyverno.io/title: Disallow Latest Tag
     policies.kyverno.io/category: Best Practices / Supply Chain
     policies.kyverno.io/severity: medium

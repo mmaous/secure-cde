@@ -4,6 +4,8 @@ kind: NetworkPolicy
 metadata:
   name: np-pg-service
   namespace: payments-cde
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
 spec:
   podSelector:
     matchLabels:

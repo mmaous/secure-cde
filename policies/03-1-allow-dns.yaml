@@ -4,6 +4,8 @@ kind: NetworkPolicy
 metadata:
   name: allow-dns
   namespace: payments-cde
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
 spec:
   podSelector: {}
   policyTypes:

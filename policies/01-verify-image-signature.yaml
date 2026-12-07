@@ -2,6 +2,8 @@ apiVersion: policies.kyverno.io/v1
 kind: ImageValidatingPolicy
 metadata:
   name: require-vulnerability-scan
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
 spec:
   validationActions: [Deny]
   webhookConfiguration:

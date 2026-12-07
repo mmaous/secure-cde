@@ -4,6 +4,8 @@ kind: NetworkPolicy
 metadata:
   name: default-deny-all
   namespace: payments-cde
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
 spec:
   podSelector: {}
   policyTypes:
