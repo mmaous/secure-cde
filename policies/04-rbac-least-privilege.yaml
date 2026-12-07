@@ -1,0 +1,70 @@
+# Namespace-scoped ServiceAccounts for least-privilege RBAC demonstration
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: developer-viewer
+  namespace: payments-cde
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ci-deployer
+  namespace: payments-cde
+automountServiceAccountToken: false
+---
+# Developer read-only role: inspect workloads, never Secrets or exec
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: developer-readonly
+  namespace: payments-cde
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "services", "events"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets", "statefulsets"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: developer-readonly-binding
+  namespace: payments-cde
+subjects:
+  - kind: ServiceAccount
+    name: developer-viewer
+    namespace: payments-cde
+roleRef:
+  kind: Role
+  name: developer-readonly
+  apiGroup: rbac.authorization.k8s.io
+---
+# CI deployer role: deploy/update workloads in payments-cde only, never read Secrets or mutate RBAC
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: ci-deployer
+  namespace: payments-cde
+rules:
+  - apiGroups: [""]
+    resources: ["services", "configmaps"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ci-deployer-binding
+  namespace: payments-cde
+subjects:
+  - kind: ServiceAccount
+    name: ci-deployer
+    namespace: payments-cde
+roleRef:
+  kind: Role
+  name: ci-deployer
+  apiGroup: rbac.authorization.k8s.io
