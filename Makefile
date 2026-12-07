@@ -14,7 +14,7 @@ KEYS_FILE      ?= secrets/keys.env
 SVC            ?= all
 SERVICE        ?= $(SVC)
 
-.PHONY: all help build-all build-frontend build-payments build-ledger push-all push-frontend push-payments push-ledger vault-status vault-unseal sync-digests clean
+.PHONY: all help build-all build-frontend build-payments build-ledger push-all push-frontend push-payments push-ledger vault-status vault-unseal sync-digests bump-digest clean
 
 all: build-all
 
@@ -123,3 +123,14 @@ sync-digests:
 		sed -i.bak -E "s|(image: $(REGISTRY)/$(OWNER)/$(REPO)/$$svc)@sha256:[a-f0-9]+|\1@$$digest|" "$$manifest" && rm -f "$$manifest.bak"; \
 		echo "==> $$svc -> $$digest ($$manifest)"; \
 	done
+
+bump-digest:
+	@echo "$(DIGEST)" | grep -qE '^sha256:[a-f0-9]{64}$$' || { echo "Invalid DIGEST='$(DIGEST)'"; exit 1; }
+	@case "$(SERVICE)" in \
+		frontend) svc="frontend"; manifest="infra/kubernetes/frontend/01-deployment.yaml" ;; \
+		payments|payments-service) svc="payments-service"; manifest="infra/kubernetes/payments/02-deployment.yaml" ;; \
+		ledger|ledger-service) svc="ledger-service"; manifest="infra/kubernetes/ledger/02-deployment.yaml" ;; \
+		*) echo "Invalid SVC='$(SERVICE)'. Use: frontend | payments | ledger"; exit 1 ;; \
+	esac; \
+	sed -i.bak -E "s|(image: $(REGISTRY)/$(OWNER)/$(REPO)/$$svc)@sha256:[a-f0-9]+|\1@$(DIGEST)|" "$$manifest" && rm -f "$$manifest.bak"
+	@echo "==> Updated $(SERVICE) -> $(DIGEST)"

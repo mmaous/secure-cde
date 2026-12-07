@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write       # Update GitOps deployment digest in infra/
   packages: write       # Push container images to ghcr.io
   id-token: write       # Request GitHub OIDC identity token for keyless Cosign
 
