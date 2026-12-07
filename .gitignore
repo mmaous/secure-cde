@@ -52,3 +52,11 @@ override.tf.json
 .terraformrc
 terraform.rc
 secrets/
+
+
+
+
+# Block raw Kubernetes Secret manifests while allowing templates
+infra/**/secret.yaml
+infra/**/*-secret.yaml
+!*.example
