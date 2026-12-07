@@ -47,18 +47,12 @@ flowchart LR
 
 ---
 
-## Flaw-to-Control Matrix
+## How Things Are Protected
 
-| Risk / Flaw | Control Implemented | Where It Lives | Proof |
-| :--- | :--- | :--- | :--- |
-| **Leaked secrets or IaC misconfigs** | Gitleaks secret scan + Trivy `config` scan on every PR/push | [security.yaml](.github/workflows/security.yaml), [.trivyignore.yaml](.trivyignore.yaml) | [evidence/day-2](evidence/day-2) |
-| **Tampered or unsigned container images** | Cosign OIDC keyless signing + SBOM attestation + Kyverno `ImageValidatingPolicy` | [policies/01-verify-image-signature.yaml](policies/01-verify-image-signature.yaml) | [evidence/day-3](evidence/day-3), [evidence/day-5](evidence/day-5) |
-| **Mutable `:latest` tags** | Base images & deployments pinned by `@sha256` + Kyverno `ValidatingPolicy` | [policies/02-disallow-latest-tag.yaml](policies/02-disallow-latest-tag.yaml) | [evidence/day-5](evidence/day-5) |
-| **Static DB passwords in Git/Pods** | Vault K8s Auth + dynamic 1h PostgreSQL roles injected via Agent Sidecar | [infra/kubernetes/postgres/secret.yaml.example](infra/kubernetes/postgres/secret.yaml.example) | [evidence/day-4](evidence/day-4) |
-| **Lateral movement inside cluster** | Default-deny NetworkPolicies in `edge` and `payments-cde` + per-pod allow rules | [policies/03-0-default-deny-cde.yaml](policies/03-0-default-deny-cde.yaml) | [evidence/day-6](evidence/day-6) |
-| **Over-privileged pods or users** | PSS `restricted` on `payments-cde` + scoped RBAC (`ci-deployer`, `developer-viewer`) | [policies/04-rbac-least-privilege.yaml](policies/04-rbac-least-privilege.yaml) | [evidence/day-5](evidence/day-5) |
-| **Missing TLS / weak HTTP headers / CVEs** | `cert-manager` internal CA + Nginx security headers + Alpine patching (verified by OWASP ZAP) | [infra/kubernetes/cert-manager/01-internal-ca.yaml](infra/kubernetes/cert-manager/01-internal-ca.yaml), [infra/kubernetes/frontend/01-cm.yaml](infra/kubernetes/frontend/01-cm.yaml) | [evidence/day-1](evidence/day-1), [evidence/day-6](evidence/day-6) |
-| **Seeded SQL injection (AppSec test)** | Caught by SonarQube SAST & confirmed by ZAP DAST; documented in triage register | `PaymentService.java` | [zap-dast-triage.md](docs/compliance/zap-dast-triage.md) |
+- **CI & Supply Chain**: Every push runs Gitleaks, Trivy (IaC + dependencies), and SonarQube. Images build multi-arch on pinned `@sha256` bases, get signed keylessly with Cosign (OIDC) + a CycloneDX SBOM, and CI bumps the new digest into `infra/kubernetes/` (`[skip ci]`).
+- **Admission & Policy**: Argo CD pulls manifests from Git, and Kyverno blocks anything unsigned or tagged `:latest`. `payments-cde` enforces Pod Security `restricted` and scoped RBAC (`ci-deployer`, `developer-viewer`).
+- **Secrets & Network**: PostgreSQL has no static passwords—Vault issues 1-hour credentials via K8s Auth and an Agent sidecar. Default-deny NetworkPolicies isolate `edge` and `payments-cde` so only `frontend -> payments-service -> postgres` and `ledger-service -> postgres` can talk.
+- **TLS & AppSec**: `cert-manager` issues internal CA certs for `ingress-nginx`, Nginx sets strict security headers, and OWASP ZAP DAST verified the Alpine/header fixes (while leaving one deliberate SQLi in `PaymentService.java` for SAST/DAST proof).
 
 ---
 
