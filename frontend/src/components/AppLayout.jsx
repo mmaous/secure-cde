@@ -2,9 +2,12 @@ export default function AppLayout({ children }) {
   return (
     <div className="flex min-h-screen flex-col bg-[#fafafa] font-sans text-neutral-950">
       <header className="sticky top-0 z-10 border-b border-neutral-200 bg-white/80 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-xl items-center px-5 py-3">
+        <div className="mx-auto flex max-w-xl items-center justify-between px-5 py-3">
           <span className="text-[13px] font-semibold tracking-tight">
-            Payment Portal
+            Payment Portal - CDE
+          </span>
+          <span className="text-[11px] font-medium text-neutral-500">
+            Zero-Trust CDE
           </span>
         </div>
       </header>
