@@ -38,7 +38,7 @@ spec:
             readOnlyRootFilesystem: true
             capabilities:
               drop: ["ALL"]
-          image: ghcr.io/mmaous/devsecops-capstone/ledger-service@sha256:336b091d1ddb186d29b18258f43a6e4aeef3f2aea5114dba020ae16783ec7309
+          image: ghcr.io/mmaous/devsecops-capstone/ledger-service@sha256:0cdaf27a20abe2b519539fa46c814c3e1e2c3c586a0bb3fb7e7ec09ac05f1250
           ports:
             - name: http
               containerPort: 8080
