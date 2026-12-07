@@ -18,47 +18,31 @@ Instead of just checking compliance boxes on paper, this repo simulates a regula
 ## Overall Approach
 
 ```mermaid
-flowchart TB
-    subgraph DEV["1. Developer & CI Supply Chain (GitHub Actions)"]
-        direction LR
-        D["Signed Commit<br/>(git commit -S)"] --> G["Security Gates<br/>Gitleaks + Trivy IaC/SCA + SonarQube"]
-        G --> B["Multi-Arch Build<br/>Pinned @sha256 Base Images"]
-        B --> S["Cosign Keyless Sign (OIDC)<br/>+ CycloneDX SBOM Attestation"]
-        S --> R[("GHCR Registry")]
-        S --> U["update-gitops Job<br/>(make bump-digest -> [skip ci])"]
+flowchart LR
+    subgraph CI["1. CI Supply Chain"]
+        D["Signed Commit"] --> G["Gitleaks + Trivy + SonarQube"]
+        G --> B["Build @sha256 Images"]
+        B --> S["Cosign Sign + SBOM"]
+        S --> R[("GHCR")]
+        S --> U["update-gitops"]
     end
 
-    subgraph GITOPS["2. GitOps & Admission Control"]
-        direction LR
-        U -->|"Writes @sha256 digest"| GIT[("Git Repo<br/>infra/kubernetes/ + policies/")]
-        GIT -->|"Pull-based sync (sync-wave)"| ARGO["Argo CD<br/>(AppProject: payments-platform)"]
-        ARGO --> KYV["Kyverno Admission<br/>Verify Cosign OIDC + Block :latest<br/>+ PSS Restricted + Least-Priv RBAC"]
+    subgraph GIT["2. GitOps & Policy"]
+        U -->|"Bump @sha256"| REPO[("Git: infra/kubernetes")]
+        REPO -->|"Pull sync"| ARGO["Argo CD"]
+        ARGO --> KYV["Kyverno + PSS + RBAC"]
     end
 
-    subgraph CLUSTER["3. Hardened 3-Node Kubeadm Cluster (etcd Encryption + Audit Logs)"]
-        direction TB
-        subgraph EDGE["Namespace: edge"]
-            ING["ingress-nginx<br/>(cert-manager Internal CA TLS)"] --> FE["frontend<br/>(React + Nginx Security Headers)"]
-        end
-
-        subgraph CDE["Namespace: payments-cde (Default-Deny NetworkPolicy + PSS Restricted)"]
-            PAY["payments-service<br/>(Spring Boot)"]
-            LED["ledger-service<br/>(Spring Boot)"]
-            PG[("PostgreSQL")]
-            PAY --> PG
-            LED --> PG
-        end
-
-        subgraph VAULT["Namespace: hcp-vault"]
-            V["HashiCorp Vault<br/>(K8s Auth + Audit Log)"]
-        end
-
-        FE -->|"/api/payments"| PAY
-        V -.->|"Agent Sidecar:<br/>Dynamic 1h DB Creds"| PAY
-        V -.->|"Agent Sidecar:<br/>Dynamic 1h DB Creds"| LED
+    subgraph K8S["3. Cluster Runtime (Default-Deny + etcd Encryption)"]
+        ING["Ingress TLS"] --> FE["frontend (edge)"]
+        FE --> PAY["payments-service"]
+        PAY --> PG[("PostgreSQL")]
+        LED["ledger-service"] --> PG
+        V["HashiCorp Vault"] -.->|"Dynamic 1h Creds"| PAY
+        V -.->|"Dynamic 1h Creds"| LED
     end
 
-    KYV -->|"Admits only signed, pinned pods"| CLUSTER
+    KYV -->|"Admits signed pods"| K8S
 ```
 
 ---
