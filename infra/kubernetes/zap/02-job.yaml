@@ -76,5 +76,5 @@ spec:
               mountPath: /zap/wrk
 
       volumes:
-        - name: zap-reports
+        - name: zap-reports # test ownership
           emptyDir: {}
