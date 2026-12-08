@@ -9,7 +9,7 @@ metadata:
 spec:
   project: payments-platform
   source:
-    repoURL: https://github.com/mmaous/devsecops-capstone.git
+    repoURL: https://github.com/mmaous/secure-cde.git
     targetRevision: main
     path: infra/kubernetes/frontend
   destination:
@@ -32,7 +32,7 @@ metadata:
 spec:
   project: payments-platform
   source:
-    repoURL: https://github.com/mmaous/devsecops-capstone.git
+    repoURL: https://github.com/mmaous/secure-cde.git
     targetRevision: main
     path: infra/kubernetes/payments
   destination:
@@ -55,7 +55,7 @@ metadata:
 spec:
   project: payments-platform
   source:
-    repoURL: https://github.com/mmaous/devsecops-capstone.git
+    repoURL: https://github.com/mmaous/secure-cde.git
     targetRevision: main
     path: infra/kubernetes/ledger
   destination:
@@ -78,7 +78,7 @@ metadata:
 spec:
   project: payments-platform
   source:
-    repoURL: https://github.com/mmaous/devsecops-capstone.git
+    repoURL: https://github.com/mmaous/secure-cde.git
     targetRevision: main
     path: policies
   destination:

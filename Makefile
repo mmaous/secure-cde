@@ -1,6 +1,6 @@
 REGISTRY    ?= ghcr.io
 OWNER       ?= mmaous
-REPO        ?= devsecops-capstone
+REPO        ?= secure-cde
 TAG         ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo "latest")
 ENGINE      ?= $(shell which podman 2>/dev/null || which docker 2>/dev/null || echo "podman")
 
