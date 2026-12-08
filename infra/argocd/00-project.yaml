@@ -10,7 +10,7 @@ spec:
 
   # Only allow pulling from this repository
   sourceRepos:
-    - https://github.com/mmaous/devsecops-capstone.git
+    - https://github.com/mmaous/secure-cde.git
 
   # Restrict deployments strictly to edge, payments-cde, and hcp-vault (for Vault NetworkPolicy)
   destinations:

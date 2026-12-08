@@ -38,7 +38,7 @@ spec:
             readOnlyRootFilesystem: true
             capabilities:
               drop: ["ALL"]
-          image: ghcr.io/mmaous/devsecops-capstone/payments-service@sha256:3f2c4ce041042be6a7446cb1cb8e2a810c8bfe253bd6dfca4c2b3fc990171076
+          image: ghcr.io/mmaous/secure-cde/payments-service@sha256:3f2c4ce041042be6a7446cb1cb8e2a810c8bfe253bd6dfca4c2b3fc990171076
           ports:
             - name: http
               containerPort: 8080

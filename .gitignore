@@ -60,3 +60,4 @@ secrets/
 infra/**/secret.yaml
 infra/**/*-secret.yaml
 !*.example
+memory/
