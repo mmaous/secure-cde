@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: frontend
-          image: ghcr.io/mmaous/secure-cde/frontend@sha256:74497f1d44872a6cf5fb5f0030064d9a46a9b9b42680b623f379bd7145f8f6e5
+          image: ghcr.io/mmaous/secure-cde/frontend@sha256:06692f0d8c0f4f343d90a876535830ec0262bb1bc8af12274707041598ba0333
           ports:
             - name: http
               containerPort: 8080
