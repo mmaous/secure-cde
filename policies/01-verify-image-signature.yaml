@@ -16,13 +16,13 @@ spec:
         resources: ["pods"]
         operations: ["CREATE", "UPDATE"]
   matchImageReferences:
-    - glob: "ghcr.io/mmaous/devsecops-capstone/*"
+    - glob: "ghcr.io/mmaous/secure-cde/*"
   attestors:
     - name: cosign
       cosign:
         keyless:
           identities:
-            - subjectRegExp: "https://github.com/mmaous/devsecops-capstone/.*"
+            - subjectRegExp: ^https://github\.com/mmaous/secure-cde/.*
               issuer: "https://token.actions.githubusercontent.com"
         ctlog:
           url: "https://rekor.sigstore.dev"
