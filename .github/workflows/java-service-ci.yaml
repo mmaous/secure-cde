@@ -109,7 +109,7 @@ jobs:
     name: Build & Push Image
     runs-on: ubuntu-24.04
     needs: [build-and-test, sast-sonarqube, sca-scan]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
     outputs:
       image-tag: ${{ steps.docker_meta.outputs.tags }}
       digest: ${{ steps.build-and-push.outputs.digest }}
@@ -156,7 +156,7 @@ jobs:
     name: Sign Image (Cosign)
     runs-on: ubuntu-24.04
     needs: build-and-push
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
 
     steps:
       - name: Install Cosign
@@ -186,7 +186,7 @@ jobs:
     name: SBOM & Attestation (Trivy & Cosign)
     runs-on: ubuntu-24.04
     needs: [build-and-push, sign-image]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
 
     steps:
       - name: Install Cosign
@@ -225,7 +225,7 @@ jobs:
     name: Update GitOps Manifest (Argo CD)
     runs-on: ubuntu-24.04
     needs: [build-and-push, sbom-attest]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
     concurrency:
       group: gitops-main
       cancel-in-progress: false
