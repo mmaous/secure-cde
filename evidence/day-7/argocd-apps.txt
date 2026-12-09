@@ -1,0 +1,5 @@
+NAME       SYNC STATUS   HEALTH STATUS   REVISION                                   PROJECT
+frontend   Synced        Progressing     904aa6af8a9697d0ce52a3dcd99b7200447abb6e   payments-platform # no LB so the ingress causing forever progressing status
+ledger     Synced        Healthy         904aa6af8a9697d0ce52a3dcd99b7200447abb6e   payments-platform
+payments   Synced        Healthy         904aa6af8a9697d0ce52a3dcd99b7200447abb6e   payments-platform
+policies   Synced        Healthy         904aa6af8a9697d0ce52a3dcd99b7200447abb6e   payments-platform

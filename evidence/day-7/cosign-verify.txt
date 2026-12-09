@@ -1,0 +1,45 @@
+=== ghcr.io/mmaous/secure-cde/frontend@sha256:06692f0d8c0f4f343d90a876535830ec0262bb1bc8af12274707041598ba0333 ===
+
+Verification for ghcr.io/mmaous/secure-cde/frontend@sha256:06692f0d8c0f4f343d90a876535830ec0262bb1bc8af12274707041598ba0333 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+
+[{"critical":{"identity":{"docker-reference":"ghcr.io/mmaous/secure-cde/frontend@sha256:06692f0d8c0f4f343d90a876535830ec0262bb1bc8af12274707041598ba0333"},"image":{"docker-manifest-digest":"sha256:06692f0d8c0f4f343d90a876535830ec0262bb1bc8af12274707041598ba0333"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}},{"critical":{"identity":{"docker-reference":"ghcr.io/mmaous/secure-cde/frontend@sha256:06692f0d8c0f4f343d90a876535830ec0262bb1bc8af12274707041598ba0333"},"image":{"docker-manifest-digest":"sha256:06692f0d8c0f4f343d90a876535830ec0262bb1bc8af12274707041598ba0333"},"type":"https://cyclonedx.org/bom"},"optional":{}}]
+
+Verification for ghcr.io/mmaous/secure-cde/frontend@sha256:06692f0d8c0f4f343d90a876535830ec0262bb1bc8af12274707041598ba0333 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+=== ghcr.io/mmaous/secure-cde/payments-service@sha256:675e136ae4ea63d050a46b1d19e03fa56fc3f4f31b3617099843f839789821c4 ===
+
+Verification for ghcr.io/mmaous/secure-cde/payments-service@sha256:675e136ae4ea63d050a46b1d19e03fa56fc3f4f31b3617099843f839789821c4 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+
+[{"critical":{"identity":{"docker-reference":"ghcr.io/mmaous/secure-cde/payments-service@sha256:675e136ae4ea63d050a46b1d19e03fa56fc3f4f31b3617099843f839789821c4"},"image":{"docker-manifest-digest":"sha256:675e136ae4ea63d050a46b1d19e03fa56fc3f4f31b3617099843f839789821c4"},"type":"https://cyclonedx.org/bom"},"optional":{}},{"critical":{"identity":{"docker-reference":"ghcr.io/mmaous/secure-cde/payments-service@sha256:675e136ae4ea63d050a46b1d19e03fa56fc3f4f31b3617099843f839789821c4"},"image":{"docker-manifest-digest":"sha256:675e136ae4ea63d050a46b1d19e03fa56fc3f4f31b3617099843f839789821c4"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}}]
+
+Verification for ghcr.io/mmaous/secure-cde/payments-service@sha256:675e136ae4ea63d050a46b1d19e03fa56fc3f4f31b3617099843f839789821c4 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+=== ghcr.io/mmaous/secure-cde/ledger-service@sha256:c455230e6fa3a79a6438752f01c2a694019c5ff7ca8665e08207f3367566ecdb ===
+
+Verification for ghcr.io/mmaous/secure-cde/ledger-service@sha256:c455230e6fa3a79a6438752f01c2a694019c5ff7ca8665e08207f3367566ecdb --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+
+[{"critical":{"identity":{"docker-reference":"ghcr.io/mmaous/secure-cde/ledger-service@sha256:c455230e6fa3a79a6438752f01c2a694019c5ff7ca8665e08207f3367566ecdb"},"image":{"docker-manifest-digest":"sha256:c455230e6fa3a79a6438752f01c2a694019c5ff7ca8665e08207f3367566ecdb"},"type":"https://cyclonedx.org/bom"},"optional":{}},{"critical":{"identity":{"docker-reference":"ghcr.io/mmaous/secure-cde/ledger-service@sha256:c455230e6fa3a79a6438752f01c2a694019c5ff7ca8665e08207f3367566ecdb"},"image":{"docker-manifest-digest":"sha256:c455230e6fa3a79a6438752f01c2a694019c5ff7ca8665e08207f3367566ecdb"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}}]
+
+Verification for ghcr.io/mmaous/secure-cde/ledger-service@sha256:c455230e6fa3a79a6438752f01c2a694019c5ff7ca8665e08207f3367566ecdb --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates

@@ -1,0 +1,7 @@
+- * ledger-service-7bbcfc644c-j95jh	ghcr.io/mmaous/secure-cde/ledger-service@sha256:c455230e6fa3a79a6438752f01c2a694019c5ff7ca8665e08207f3367566ecdb
+  * hashicorp/vault:2.0.4
+
+- * payments-service-dcc7f7c66-mg4n9	ghcr.io/mmaous/secure-cde/payments-service@sha256:675e136ae4ea63d050a46b1d19e03fa56fc3f4f31b3617099843f839789821c4
+  * hashicorp/vault:2.0.4
+
+- * postgres-0	postgres:18.7

@@ -1,0 +1,28 @@
+Key                                  Value
+---                                  -----
+disable_iss_validation               true
+disable_local_ca_jwt                 false
+issuer                               n/a
+kubernetes_ca_cert                   -----BEGIN CERTIFICATE-----
+MIIDBTCCAe2gAwIBAgIIPBB3z0dQbXEwDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE
+AxMKa3ViZXJuZXRlczAeFw0yNjEwMDkxNzQ2MjlaFw0zNjEwMDYxNzUxMjlaMBUx
+EzARBgNVBAMTCmt1YmVybmV0ZXMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+AoIBAQDaIiJ9C28wgLD6w1oSKKL7+NVQOigNNIs+sbRkRmGL5vSeYZ1DKsNGmWC0
+LlthiHWfRBcwM0LZxsFemMprh/ColNbg+9Ww44zm/XWym88fQ8k/HHkoNF0HwoOE
+8jKU8qjWKSJ/fgQ1oEiJWl0yO7lSa0lH3KCgVj5289z+Zn4vGKoc3rgdrNhjTRfj
+D/7djr0zwSSpvrmbhX2PzA63caAw3NUbQceRM6ckONWVJUX0C2UiDc2qZhiohi8Q
+XYN1OIWQ6vodBB/koLFWVfYKUeKdxnrIIzUVIYFS2Ddh1Iwe3oK4HlPbrgS5R3TX
+W8rTfIW2GQ7Q4THVQrAqRT3a9E9RAgMBAAGjWTBXMA4GA1UdDwEB/wQEAwICpDAP
+BgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBQuwnTjlwY6UQoBuDjDhT7+yryYpTAV
+BgNVHREEDjAMggprdWJlcm5ldGVzMA0GCSqGSIb3DQEBCwUAA4IBAQCSBPTrXuXm
++qrmYeO73VF1afKbzyuIENgKYt6ojWRhsKr9M1YpU9RejvxVSUbRVLVX9duHoRfe
+49Kr02eDm/WmlbjO6TVAPWVPHKfrCDsj7ORbzhH6OtmnXgpy2Bvz+nVewL33RFUD
+ha4cEa51K6hNqYCY+4fl3ilGeFB/35xocELSMdfMi5+kn2U51YKqu2nVUr84FUJu
+TDg12sVOJ6+VXUHe/mkV2NggrR7DC69YrIyjjt+UFugdL6xy49r6q5gi5HgHGwKj
+xoSVzImRBwYgYryeBI5vKyOn8SNn7Fcvh5VShZ7ANPZfLl/WzXngVbeeTHF9wGOD
+wCBBof91hZ7N
+-----END CERTIFICATE-----
+kubernetes_host                      https://10.96.0.1:443
+pem_keys                             []
+token_reviewer_jwt_set               false
+use_annotations_as_alias_metadata    false

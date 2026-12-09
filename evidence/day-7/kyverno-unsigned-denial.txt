@@ -1,0 +1,20 @@
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: unsigned-test
+  namespace: payments-cde
+spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    seccompProfile: { type: RuntimeDefault }
+  containers:
+    - name: test
+      image: ghcr.io/mmaous/secure-cde/unsigned:test
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: { drop: ["ALL"] }
+```
+
+Error from server: error when creating "STDIN": admission webhook "ivpol.mutate.kyverno.svc-fail-finegrained-require-vulnerability-scan" denied the request: Policy require-vulnerability-scan error: failed to update digest: failed to resolve digest for image ghcr.io/mmaous/secure-cde/unsigned:test: GET https://ghcr.io/v2/mmaous/secure-cde/unsigned/manifests/test: MANIFEST_UNKNOWN: manifest unknown
