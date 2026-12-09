@@ -8,8 +8,8 @@ SonarQube Community Build requires 2–4 GB RAM and dedicated Elasticsearch inde
 
 ## Decision
 We adopt a **Hybrid Split-Plane Architecture**:
-1. **Dedicated OCI ARM Compute Instance**: SonarQube is deployed in Docker on an Oracle Cloud Infrastructure (OCI) Always-Free Ampere ARM instance (24 GB RAM allocation).
-2. **Secure Ingress & Firewall**: VCN security lists and host firewall restrict inbound traffic to port 9000 with a dedicated security token.
+1. **Dedicated OCI ARM Compute Instance**: SonarQube is deployed in Docker on an Oracle Cloud Infrastructure (OCI) Always-Free Ampere ARM instance (`VM.Standard.A1.Flex`, 1 OCPU / 6 GB RAM allocation, provisioned via Terraform with `cloud-init`).
+2. **Secure Ingress & Firewall**: VCN security lists and `iptables` allow only SSH (`var.admin_cidr`) and Caddy TLS on ports 80/443 (`sonarqube.mmlabs.me`). SonarQube binds to `127.0.0.1:9000` only and is reverse-proxied over HTTPS by Caddy.
 3. **Public CI Integration**: GitHub-hosted runners scan the code in CI and submit analysis directly to the OCI SonarQube endpoint over HTTPS/TLS, enforcing PR blocking quality gates before code reaches the deployment pipeline.
 
 ## Architecture

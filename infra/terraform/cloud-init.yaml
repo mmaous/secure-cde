@@ -1,3 +1,116 @@
+#cloud-config
+package_update: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - openssl
+  - iptables-persistent
+  - curl
+write_files:
+  - path: /etc/sysctl.d/99-sonarqube.conf
+    permissions: "0644"
+    content: |
+      vm.max_map_count=524288
+      fs.file-max=131072
+
+  - path: /opt/sonar/Caddyfile
+    permissions: "0644"
+    content: |
+      ${sonarqube_fqdn} {
+          reverse_proxy sonarqube:9000 {
+              header_up Host {host}
+              header_up X-Real-IP {remote_host}
+              header_up X-Forwarded-For {remote_host}
+              header_up X-Forwarded-Proto {scheme}
+          }
+      }
+
+  - path: /opt/sonar/compose.yaml
+    permissions: "0644"
+    content: |
+      services:
+        db:
+          image: postgres:15-alpine
+          container_name: sonarqube-db
+          environment:
+            POSTGRES_USER: sonar
+            POSTGRES_PASSWORD: $${POSTGRES_PASSWORD}
+            POSTGRES_DB: sonar
+          volumes:
+            - postgresql_data:/var/lib/postgresql/data
+          networks:
+            - sonar-net
+          restart: unless-stopped
+          healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U sonar -d sonar"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+
+        sonarqube:
+          image: sonarqube:community@sha256:1ce197471f5f2bac347694a336862fd2c23e9f57c6edb46acebbfbe70f2c7d9c
+          container_name: sonarqube
+          depends_on:
+            db:
+              condition: service_healthy
+          read_only: true
+          ports:
+            - "127.0.0.1:9000:9000"
+          environment:
+            - SONAR_JDBC_URL=jdbc:postgresql://db:5432/sonar
+            - SONAR_JDBC_USERNAME=sonar
+            - SONAR_JDBC_PASSWORD=$${POSTGRES_PASSWORD}
+            - JAVA_TOOL_OPTIONS=-Djava.net.preferIPv6Addresses=true
+            - SONAR_WEB_JAVAADDITIONALOPTS=-Djava.net.preferIPv6Addresses=true
+          volumes:
+            - sonarqube_data:/opt/sonarqube/data
+            - sonarqube_logs:/opt/sonarqube/logs
+            - sonarqube_temp:/opt/sonarqube/temp
+            - sonarqube_extensions:/opt/sonarqube/extensions
+          tmpfs:
+            - /tmp:size=256M,mode=1777
+          networks:
+            - sonar-net
+          restart: unless-stopped
+          ulimits:
+            nofile:
+              soft: 131072
+              hard: 131072
+
+        caddy:
+          image: caddy:2-alpine
+          container_name: caddy-proxy
+          depends_on:
+            - sonarqube
+          ports:
+            - "80:80"
+            - "443:443"
+          volumes:
+            - ./Caddyfile:/etc/caddy/Caddyfile:ro
+            - caddy_data:/data
+            - caddy_config:/config
+          networks:
+            - sonar-net
+          restart: unless-stopped
+
+      volumes:
+        postgresql_data:
+        sonarqube_data:
+        sonarqube_logs:
+        sonarqube_temp:
+        sonarqube_extensions:
+        caddy_data:
+        caddy_config:
+
+      networks:
+        sonar-net:
+          driver: bridge
+
 runcmd:
+  - sysctl --system
   - iptables -I INPUT -p tcp -m multiport --dports 80,443 -j ACCEPT
   - netfilter-persistent save
+  - usermod -aG docker ubuntu
+  - systemctl enable --now docker
+  - test -f /opt/sonar/.env || (umask 077 && echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" > /opt/sonar/.env)
+  - docker compose -f /opt/sonar/compose.yaml --env-file /opt/sonar/.env up -d

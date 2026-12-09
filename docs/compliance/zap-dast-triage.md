@@ -30,9 +30,9 @@
 | Finding | Risk | Status / Decision | Notes / Reason | Owner | Date |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | SQL Injection (`GET /api/payments/search?cardNumber='`) | High | **Confirmed Seeded Flaw** (Day 7 target) | ZAP caught the deliberate string-concatenation SQLi in `PaymentService.java:57`. Kept intentionally for Day 7 (`SEC-701`) end-to-end flaw-to-control proof (caught by both SonarQube SAST and ZAP DAST); remediate by switching to parameterized JPA query. | mhand | 2026-12-03 |
-| Buffer Overflow (`POST /api/payments`, `amount` field) | Medium | False Positive | ZAP sent a 2000-char string to a numeric `amount` field; Java/JVM is memory-safe. Jackson threw `HttpMessageNotReadableException` returning `500`. | mhand | 2026-12-03 |
-| Spring Actuator Information Leak (`/actuator/health`) | Medium | False Positive / Accept | Resolved in Run 2 API scan; only `/actuator/health` liveness/readiness probes are enabled inside `payments-cde`. | mhand | 2026-12-03 |
-| Server Error `500` on Fuzzed Requests (4 instances) | Low | Accept (backlog) | Triggered by active fuzzer malformed JSON/types. `GlobalExceptionHandler` strips stack traces; can map `HttpMessageNotReadableException` to `400` later. | mhand | 2026-12-03 |
+| Buffer Overflow (`POST /api/payments`, `amount` field) | Medium | False Positive (Fixed `400` mapping) | ZAP sent a 2000-char string to a numeric `amount` field; Java/JVM is memory-safe. `GlobalExceptionHandler` now maps `HttpMessageNotReadableException` to `400`. | mhand | 2026-12-03 |
+| Spring Actuator Information Leak (`/actuator/health`) | Medium | False Positive / Accept | Only `/actuator/health` liveness/readiness probe paths are enabled inside `payments-cde` for Kubernetes health checks. | mhand | 2026-12-03 |
+| Server Error `500` on Fuzzed Requests (4 instances) | Low | **Fixed** | Triggered by active fuzzer malformed JSON/types in Run 2. `GlobalExceptionHandler` now maps `HttpMessageNotReadableException` to `400` and strips stack traces. | mhand | 2026-12-03 |
 | Missing `X-Content-Type-Options` / `CORP` on Direct API | Low | Accept | Headers are enforced at the `edge` Nginx proxy (`01-cm.yaml`) for external clients; `payments-cde` is isolated from external ingress by NetworkPolicies. | mhand | 2026-12-03 |
 
 ---

@@ -1,0 +1,5 @@
+tenancy_ocid        = "ocid1.tenancy.oc1..replace-me"
+image_ocid          = "ocid1.image.oc1.af-casablanca-1..replace-me"
+ssh_public_key      = "ssh-ed25519 AAAA... replace-me"
+admin_cidr          = "203.0.113.10/32"
+sonarqube_fqdn      = "sonarqube.mmlabs.me"

@@ -25,7 +25,6 @@ vault audit list | grep -q "^file/" || vault audit enable file file_path=/vault/
 vault auth list | grep -q "^kubernetes/" || vault auth enable kubernetes
 vault write auth/kubernetes/config \
     kubernetes_host="https://${KUBERNETES_PORT_443_TCP_ADDR}:443" \
-    token_reviewer_jwt="$(cat /var/run/secrets/kubernetes.io/serviceaccount/token)" \
     kubernetes_ca_cert=@/var/run/secrets/kubernetes.io/serviceaccount/ca.crt
 
 # 3. Least-privilege policies + 4. SA -> role bindings

@@ -30,6 +30,10 @@ vexec lease revoke -force -prefix database/ || true
 vexec secrets disable database || true
 
 echo "[4/6] recreating postgres (fresh initdb runs postgres-init ConfigMap)"
+kubectl -n "$APP_NS" delete secret postgres-admin --ignore-not-found
+kubectl -n "$APP_NS" create secret generic postgres-admin \
+  --from-literal=POSTGRES_USER=postgres \
+  --from-literal=POSTGRES_PASSWORD="$(openssl rand -base64 24)"
 kubectl apply -f "$PG_DIR/"
 kubectl -n "$APP_NS" rollout status sts/postgres --timeout=240s
 

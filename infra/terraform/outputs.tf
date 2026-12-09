@@ -1,16 +1,16 @@
 output "instance_ocid" {
   description = "OCID of the SonarQube compute instance"
-  value       = oci_core_instance.sonarqube_instance.id
+  value       = oci_core_instance.sonarqube_host.id
 }
 
 output "instance_public_ip" {
   description = "Public IP address of the SonarQube instance"
-  value       = oci_core_instance.sonarqube_instance.public_ip
+  value       = oci_core_instance.sonarqube_host.public_ip
 }
 
 output "sonarqube_url" {
-  description = "Access URL for the SonarQube web UI and REST API"
-  value       = "http://${oci_core_instance.sonarqube_instance.public_ip}:9000"
+  description = "HTTPS access URL for SonarQube behind Caddy"
+  value       = "https://${var.sonarqube_fqdn}"
 }
 
 output "vcn_ocid" {

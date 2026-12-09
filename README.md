@@ -86,3 +86,4 @@ make bump-digest SVC=payments DIGEST=sha256:...  # Update pinned manifest digest
 - **`etcd` Encryption Key on Disk**: `EncryptionConfiguration` lives on the control-plane host rather than an external KMS/HSM.
 - **Intentional SQLi in `payments-service`**: Left unpatched on purpose so SonarQube SAST and OWASP ZAP DAST have a real finding to catch and triage.
 - **Synthetic Data Only**: Test cards and dummy credentials only—not a production CDE.
+- **Local Cluster Outside Terraform**: The 3-node Kubernetes cluster runs on local VMware and is not managed by Terraform; only the OCI SonarQube host and its network are IaC.
